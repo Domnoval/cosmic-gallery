@@ -1,0 +1,1 @@
+Extract precise subjects, mediums, 1–5 moods, dominant + up to 5-color palette, and an embedding. Schema only.

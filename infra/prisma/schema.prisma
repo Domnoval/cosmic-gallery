@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Artwork {
+  id            String    @id @default(cuid())
+  title         String?
+  slug          String    @unique
+  description   String?
+  createdAt     DateTime  @default(now())
+  uploadedAt    DateTime  @default(now())
+  status        String @default("DRAFT")
+  widthPx       Int?
+  heightPx      Int?
+  dominantHex   String?
+  paletteHex    String?   // JSON string
+  mood          String?   // JSON string
+  mediums       String?   // JSON string
+  subjects      String?   // JSON string
+  seriesId      String?
+  series        Series?   @relation(fields: [seriesId], references: [id])
+  originalUrl   String
+  webUrl        String
+  thumbUrl      String
+  aiTags        String?   // JSON string
+  embeddings    String?   // JSON string
+  insightsJson  String?   // JSON string
+  metadataJson  String?   // JSON string
+  storeUrl      String?
+  variants      Variant[]
+  mockups       Mockup[]
+}
+
+model Variant {
+  id          String   @id @default(cuid())
+  artworkId   String
+  artwork     Artwork  @relation(fields: [artworkId], references: [id])
+  type        String
+  title       String?
+  description String?
+  webUrl      String
+  thumbUrl    String
+  createdAt   DateTime @default(now())
+}
+
+model Mockup {
+  id        String   @id @default(cuid())
+  artworkId String
+  artwork   Artwork  @relation(fields: [artworkId], references: [id])
+  kind      String
+  webUrl    String
+  createdAt DateTime @default(now())
+}
+
+model Series {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  summary   String?
+  createdAt DateTime  @default(now())
+  artworks  Artwork[]
+}
+

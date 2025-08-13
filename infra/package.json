@@ -1,0 +1,14 @@
+{
+  "name": "infra",
+  "private": true,
+  "scripts": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "prisma": "^5.7.1",
+    "@prisma/client": "^5.7.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.6.2"
+  }
+}

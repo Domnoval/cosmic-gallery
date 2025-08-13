@@ -1,0 +1,16 @@
+{
+  "name": "cosmic-gallery",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infra/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=cosmic-gallery-api & npm run dev --workspace=cosmic-gallery-web",
+    "seed": "npm run seed --workspace=infra"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}

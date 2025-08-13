@@ -1,0 +1,1 @@
+Generate high-quality alternate styles while preserving composition and aspect ratio. Respect style input strictly. Schema only.

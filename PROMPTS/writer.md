@@ -1,0 +1,1 @@
+Produce 3 titles (poetic, descriptive, minimalist), a 2–3 paragraph description (~180w), and 10–14 SEO tags ranked by specificity. Return schema only.

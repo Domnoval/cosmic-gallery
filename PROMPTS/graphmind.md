@@ -1,0 +1,1 @@
+Link nodes by similarity (cosine + tag overlap + palette distance). Emit 1–3 concise insight cards. Schema only.
