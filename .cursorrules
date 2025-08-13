@@ -1,0 +1,56 @@
+# Cursor AI Rules for Cosmic Gallery
+
+## Project Context
+- This is an AI-powered 3D art gallery built with React Three Fiber, Fastify, and Prisma
+- Focus on clean, maintainable TypeScript code
+- Follow the existing patterns established in the codebase
+- The project uses a monorepo structure with workspace packages
+
+## Code Style Guidelines
+- Use TypeScript strict mode
+- Prefer functional components with hooks
+- Use async/await over Promises
+- Keep components small and focused
+- Use proper error handling with try/catch or error boundaries
+
+## File Structure Conventions
+- React components: PascalCase (e.g., `Hub3D.tsx`)
+- API routes: kebab-case (e.g., `artworks.ts`)
+- Utilities: camelCase (e.g., `retry.ts`)
+- Database models: PascalCase (e.g., `Artwork`)
+
+## AI Agent Development
+- Use Pydantic schemas for type safety
+- Follow the agent pipeline: Ingestor → VisionTagger → Writer → Socializer → Mocksmith → Graphmind
+- Return only schema-valid JSON from agents
+- Include error handling with descriptive messages
+
+## Database Patterns
+- Use Prisma for all database operations
+- Follow the established schema relationships
+- Use JSON columns for complex data in SQLite
+- Include proper indexing for frequently queried fields
+
+## API Design
+- RESTful endpoints with proper HTTP methods
+- Use query parameters for filtering and pagination
+- Return consistent error responses
+- Include proper CORS configuration
+
+## Three.js Best Practices
+- Use useMemo for materials and geometries
+- Implement proper cleanup in useEffect
+- Use error boundaries for 3D rendering
+- Optimize performance with LOD when needed
+
+## Development Workflow
+- Run both API and web servers concurrently
+- Use hot reloading for rapid development
+- Test API endpoints with curl or similar tools
+- Use the seeded data for consistent testing
+
+## Security Considerations
+- Never commit tokens or sensitive data
+- Use environment variables for configuration
+- Validate all inputs and sanitize data
+- Implement proper authentication for production

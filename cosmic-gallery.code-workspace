@@ -1,0 +1,99 @@
+{
+  "folders": [
+    {
+      "name": "🎨 Cosmic Gallery (Root)",
+      "path": "."
+    },
+    {
+      "name": "🌐 Web App",
+      "path": "./apps/web"
+    },
+    {
+      "name": "🔌 API Server",
+      "path": "./apps/api"
+    },
+    {
+      "name": "🤖 AI Agents",
+      "path": "./packages/agents"
+    },
+    {
+      "name": "🛠️ Tools",
+      "path": "./packages/tools"
+    },
+    {
+      "name": "🏗️ Infrastructure",
+      "path": "./infra"
+    }
+  ],
+  "settings": {
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "files.associations": {
+      "*.prisma": "prisma"
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/build": true,
+      "**/*.db": true,
+      "**/*.db-journal": true
+    },
+    "terminal.integrated.defaultProfile.windows": "WSL"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "🚀 Start Dev Servers",
+        "type": "shell",
+        "command": "npm run dev --workspace=cosmic-gallery-api & npm run dev --workspace=cosmic-gallery-web",
+        "group": "build",
+        "presentation": {
+          "echo": true,
+          "reveal": "always",
+          "focus": false,
+          "panel": "new"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "🗃️ Prisma Migration",
+        "type": "shell",
+        "command": "npx prisma migrate dev --schema infra/prisma/schema.prisma",
+        "group": "build"
+      },
+      {
+        "label": "🌱 Seed Database",
+        "type": "shell",
+        "command": "npx tsx infra/prisma/seed.ts",
+        "group": "build"
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "🌐 Debug Web App",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/apps/web/src/main.tsx",
+        "cwd": "${workspaceFolder}/apps/web"
+      },
+      {
+        "name": "🔌 Debug API Server",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/apps/api/src/index.ts",
+        "cwd": "${workspaceFolder}/apps/api",
+        "env": {
+          "NODE_ENV": "development"
+        }
+      }
+    ]
+  }
+}

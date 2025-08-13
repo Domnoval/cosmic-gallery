@@ -1,0 +1,34 @@
+# Cosmic Gallery - AI-Powered 3D Art Platform
+# This is the main context file for Cursor AI assistant
+
+## Project Overview
+This is a monorepo containing a complete AI-powered 3D art gallery platform with:
+- React + Three.js frontend for 3D visualization
+- Fastify API backend with Prisma ORM
+- AI agent framework for artwork metadata enrichment
+- SQLite database with 50 seeded artworks
+
+## Architecture
+- `/apps/api/` - Fastify REST API server
+- `/apps/web/` - React + Vite frontend application
+- `/packages/agents/` - AI agent implementations (Python/Pydantic)
+- `/packages/tools/` - Shared utility functions
+- `/infra/` - Database schema, migrations, Docker setup
+
+## Key Files to Reference
+- `infra/prisma/schema.prisma` - Database schema
+- `apps/api/src/routes/artworks.ts` - Main API endpoints
+- `apps/web/src/components/Hub3D.tsx` - 3D gallery component
+- `packages/agents/schemas.py` - AI agent type definitions
+- `CLAUDE.md` - Development guidelines
+- `AGENTS.md` - Agent workflow documentation
+
+## Development Servers
+- API: http://localhost:5179
+- Web: http://localhost:5173
+- Commands: `npm run dev --workspace=cosmic-gallery-api` and `npm run dev --workspace=cosmic-gallery-web`
+
+## Common Tasks
+- Database: `npx prisma migrate dev --schema infra/prisma/schema.prisma`
+- Seed data: `npx tsx infra/prisma/seed.ts`
+- Install deps: `npm install`
