@@ -39,15 +39,47 @@ function Billboard({ node, parallel, onHover, onClick }: {
   onClick: (n: HubNode) => void
 }) {
   const group = useRef<THREE.Group>(null)
+  const [textureError, setTextureError] = useState(false)
   
   // Ensure we have a valid texture URL
   const textureUrl = (parallel && node.variantTexture) ? node.variantTexture : node.texture
-  if (!textureUrl) {
-    console.warn('No texture URL provided for node:', node.id)
+  if (!textureUrl || textureError) {
+    // Return a placeholder mesh with color instead of texture
+    const fallbackMat = useMemo(() => new THREE.MeshBasicMaterial({ 
+      color: node.color || '#666666', 
+      transparent: true,
+      opacity: 0.8 
+    }), [node.color])
+    const geo = useMemo(() => new THREE.PlaneGeometry(1.4, 1.4), [])
+    
+    return (
+      <group ref={group} position={node.position}>
+        <mesh
+          geometry={geo}
+          material={fallbackMat}
+          onPointerOver={(e) => onHover(node, e.clientX, e.clientY)}
+          onPointerOut={() => onHover(null, 0, 0)}
+          onClick={() => onClick(node)}
+        />
+      </group>
+    )
+  }
+
+  let tex: THREE.Texture
+  try {
+    tex = useLoader(THREE.TextureLoader, textureUrl, (loader) => {
+      // Add error handling for texture loading
+      loader.onError = () => {
+        console.warn('Failed to load texture for node:', node.id, textureUrl)
+        setTextureError(true)
+      }
+    })
+  } catch (error) {
+    console.warn('Texture loading error for node:', node.id, error)
+    setTextureError(true)
     return null
   }
 
-  const tex = useLoader(THREE.TextureLoader, textureUrl)
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ map: tex, transparent: true }), [tex])
   const geo = useMemo(() => new THREE.PlaneGeometry(1.4, 1.4), [])
 
